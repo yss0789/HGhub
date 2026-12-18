@@ -2,6 +2,7 @@ name: Release
 
 # 仅推送版本 tag（如 v1.2.3）时构建所有平台，并统一发布到该 tag 的 Release。
 on:
+  workflow_dispatch:
   push:
     tags: ["v*"]
 
@@ -27,7 +28,7 @@ jobs:
         id: ver
         shell: bash
         run: |
-          V="${GITHUB_REF_NAME#v}"
+          V="${GITHUB_REF_NAME#v}"; case "$V" in [0-9]*.[0-9]*.[0-9]*) ;; *) V="$(node -p "require('./src-tauri/tauri.conf.json').version")";; esac
           echo "version=$V" >> "$GITHUB_OUTPUT"
           node -e "const fs=require('fs');for(const p of ['src-tauri/tauri.conf.json','package.json']){const j=JSON.parse(fs.readFileSync(p));j.version=process.argv[1];fs.writeFileSync(p,JSON.stringify(j,null,2)+'\n')}" "$V"
 
@@ -80,7 +81,7 @@ jobs:
         id: ver
         shell: bash
         run: |
-          V="${GITHUB_REF_NAME#v}"
+          V="${GITHUB_REF_NAME#v}"; case "$V" in [0-9]*.[0-9]*.[0-9]*) ;; *) V="$(node -p "require('./src-tauri/tauri.conf.json').version")";; esac
           echo "version=$V" >> "$GITHUB_OUTPUT"
           node -e "const fs=require('fs');for(const p of ['src-tauri/tauri.conf.json','package.json']){const j=JSON.parse(fs.readFileSync(p));j.version=process.argv[1];fs.writeFileSync(p,JSON.stringify(j,null,2)+'\n')}" "$V"
 
@@ -189,7 +190,7 @@ jobs:
         id: ver
         shell: bash
         run: |
-          V="${GITHUB_REF_NAME#v}"
+          V="${GITHUB_REF_NAME#v}"; case "$V" in [0-9]*.[0-9]*.[0-9]*) ;; *) V="$(node -p "require('./src-tauri/tauri.conf.json').version")";; esac
           echo "version=$V" >> "$GITHUB_OUTPUT"
           node -e "const fs=require('fs');for(const p of ['src-tauri/tauri.conf.json','package.json']){const j=JSON.parse(fs.readFileSync(p));j.version=process.argv[1];fs.writeFileSync(p,JSON.stringify(j,null,2)+'\n')}" "$V"
 
@@ -249,7 +250,7 @@ jobs:
         id: ver
         shell: bash
         run: |
-          V="${GITHUB_REF_NAME#v}"
+          V="${GITHUB_REF_NAME#v}"; case "$V" in [0-9]*.[0-9]*.[0-9]*) ;; *) V="$(node -p "require('./src-tauri/tauri.conf.json').version")";; esac
           echo "version=$V" >> "$GITHUB_OUTPUT"
           node -e "const fs=require('fs');for(const p of ['src-tauri/tauri.conf.json','package.json']){const j=JSON.parse(fs.readFileSync(p));j.version=process.argv[1];fs.writeFileSync(p,JSON.stringify(j,null,2)+'\n')}" "$V"
 
@@ -317,7 +318,7 @@ jobs:
         id: ver
         shell: bash
         run: |
-          V="${GITHUB_REF_NAME#v}"
+          V="${GITHUB_REF_NAME#v}"; case "$V" in [0-9]*.[0-9]*.[0-9]*) ;; *) V="$(node -p "require('./src-tauri/tauri.conf.json').version")";; esac
           echo "version=$V" >> "$GITHUB_OUTPUT"
           node -e "const fs=require('fs');for(const p of ['src-tauri/tauri.conf.json','package.json']){const j=JSON.parse(fs.readFileSync(p));j.version=process.argv[1];fs.writeFileSync(p,JSON.stringify(j,null,2)+'\n')}" "$V"
 
